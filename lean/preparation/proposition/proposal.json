@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\rho\\) be any positive trace-class operator of trace one on the single-mode bosonic Fock space \\(\\ell^2(\\mathbb N_0)\\). Send the product input \\(\\rho\\otimes\\rho\\) into a balanced beam splitter.",
+      "id": "identical-independent-inputs",
+      "lean_fragment": "  ∀ (weight : ℕ → ℝ) (state : ℕ → ℕ → ℂ),\n    (∀ i, 0 ≤ weight i) →\n    HasSum weight 1 →\n    (∀ i, HasSum (fun n => ‖state i n‖ ^ 2) (1 : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dark port is the difference mode with annihilation operator \\(a_-=(a_1-a_2)/\\sqrt{2}\\), where \\(a_1\\) and \\(a_2\\) are the input annihilation operators. Write \\(N_-=a_-^\\dagger a_-\\).",
+      "id": "balanced-difference-mode",
+      "lean_fragment": "    let beamCoefficient (light dark firstInput secondInput : ℕ) : ℝ :=\n      let normalization :=\n        Real.sqrt\n          (((Nat.factorial light : ℝ) * (Nat.factorial dark : ℝ)) /\n            ((Nat.factorial firstInput : ℝ) * (Nat.factorial secondInput : ℝ))) /\n          (Real.sqrt 2) ^ (light + dark)\n      normalization *\n        Finset.sum (Finset.range (dark + 1)) (fun j =>\n          (-1 : ℝ) ^ (dark - j) * (Nat.choose firstInput j : ℝ) *\n            (Nat.choose secondInput (dark - j) : ℝ))\n    let outputAmplitude (i j light dark : ℕ) : ℂ :=\n      Finset.sum (Finset.range (light + dark + 1)) (fun firstInput =>\n        let secondInput := light + dark - firstInput\n        Complex.ofReal (beamCoefficient light dark firstInput secondInput) *\n          state i firstInput * state j secondInput)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(p_n\\) be the probability of recording \\(n\\) photons in the dark port, irrespective of the photon count in the other port.",
+      "id": "dark-port-marginal",
+      "lean_fragment": "    let probability (dark : ℕ) : ENNReal :=\n      tsum (fun copies : ℕ × ℕ =>\n        tsum (fun light : ℕ =>\n          ENNReal.ofReal\n            (weight copies.1 * weight copies.2 *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\mu^2\\le F_2,\\qquad\n\\mu=\\sum_{n=0}^{\\infty}n p_n,\\qquad F_2=\\sum_{n=0}^{\\infty}n(n-1)p_n.\n\\]\n",
+      "id": "mean-and-factorial-moment",
+      "lean_fragment": "              ‖outputAmplitude copies.1 copies.2 light dark‖ ^ 2)))\n    let mean : ENNReal := tsum (fun n : ℕ => (n : ENNReal) * probability n)\n    let factorialMoment : ENNReal :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can the photon-number statistics in the dark port ever be sub-Poissonian? In moment form, the conjecture is that every such input state \\(\\rho\\) satisfies\n\\[\n\\mu^2\\le F_2,\\qquad\n\\mu=\\sum_{n=0}^{\\infty}n p_n,\\qquad F_2=\\sum_{n=0}^{\\infty}n(n-1)p_n.\n\\]\nFor finite moments this is \\(\\operatorname{Var}(N_-)\\ge\\mu\\), and for finite moments with \\(\\mu>0\\) it is equivalent to \\(g^{(2)}=F_2/\\mu^2\\ge 1\\).",
+      "id": "endpoint-inequality-and-direction",
+      "lean_fragment": "              ‖outputAmplitude copies.1 copies.2 light dark‖ ^ 2)))\n    let mean : ENNReal := tsum (fun n : ℕ => (n : ENNReal) * probability n)\n    let factorialMoment : ENNReal :=\n      tsum (fun n : ℕ => (n : ENNReal) * ((n - 1 : ℕ) : ENNReal) * probability n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f2ce31915408541521148711ad1a23946dc3767",
+  "reading": {
+    "en": {
+      "contribution": "The target states that the second factorial moment is at least the square of the mean for every dark-port distribution in the problem. It represents general density operators by normalized countable ensembles and allows the nonnegative moment sums to be infinite.",
+      "credit": "Anaelle Hertz, Noah Lupu-Gladstein, Khabat Heshami, and Aaron Z. Goldberg state this endpoint conjecture in Appendix B of the first version of their 2025 preprint.",
+      "motivation": "Photon counting in the difference mode tests whether interference of two independent copies of a state can suppress fluctuations below the Poissonian level.",
+      "statement": "Can the photon-number statistics in the dark port ever be sub-Poissonian? In moment form, the conjecture is that every such input state \\(\\rho\\) satisfies\n\\[\n\\mu^2\\le F_2,\\qquad\n\\mu=\\sum_{n=0}^{\\infty}n p_n,\\qquad F_2=\\sum_{n=0}^{\\infty}n(n-1)p_n.\n\\]\nFor finite moments this is \\(\\operatorname{Var}(N_-)\\ge\\mu\\), and for finite moments with \\(\\mu>0\\) it is equivalent to \\(g^{(2)}=F_2/\\mu^2\\ge 1\\).",
+      "title": "Dark-port photon statistics for identical inputs at a balanced beam splitter"
+    },
+    "zh": {
+      "contribution": "本题用规范化的可数系综表示一般密度算子，并允许非负矩级数取无穷值。目标断言暗端口的二阶阶乘矩至少等于其均值的平方。",
+      "credit": "Anaelle Hertz、Noah Lupu-Gladstein、Khabat Heshami 和 Aaron Z. Goldberg 在 2025 年发布的预印本第一版附录 B 中提出此端点猜想。",
+      "motivation": "对差模进行光子计数可以检验同一量子态的两个独立副本经过平衡分束器后，输出涨落是否可能低于泊松水平。",
+      "statement": "暗端口的光子数统计是否可能呈现亚泊松性？用矩表述，原猜想是每个满足假设的输入态 \\(\\rho\\) 都满足\n\\[\n\\mu^2\\le F_2,\\qquad\n\\mu=\\sum_{n=0}^{\\infty}n p_n,\\qquad F_2=\\sum_{n=0}^{\\infty}n(n-1)p_n.\n\\]\n当这些矩有限时，这等价于 \\(\\operatorname{Var}(N_-)\\ge\\mu\\)。若这些矩有限且 \\(\\mu>0\\)，也等价于 \\(g^{(2)}=F_2/\\mu^2\\ge 1\\)。",
+      "title": "相同输入经平衡分束器后的暗端口光子数统计"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204921-2BE2-IdenticalInputsHaveNonSubPoissonianDarkPortStatistics",
+  "review_scope": {
+    "boundary_cases": "The comparison includes vacuum inputs and states without finite moments. The manuscript gives variance language for finite moments and uses the normalized correlation only for finite moments with positive mean.",
+    "correspondence": {
+      "conclusion": "The squared mean is bounded above by the second factorial moment. This is the unweighted endpoint direction in Equation B Six.",
+      "correspondence": "Normalized countable Fock ensembles give all trace-one positive trace-class states. The products of ensemble weights and the sum over the bright occupation give the probability law used in both moment sums.",
+      "definitions": "The difference mode after Lemma Three and the light-port partial trace in Appendix B identify the number distribution. The Fock coefficient formula implements this transformation.",
+      "hypotheses": "Both inputs are independent copies of an arbitrary single-mode density operator. The same normalized ensemble is used for both factors of the product.",
+      "reviewer": "site-review-SO8e-daOy_qdLD2tjbE5K78Ua9Or6aGzaLaS6PvI3Kw",
+      "scope": "The target is the zero-loss endpoint expressly proposed after Equation B Nine. The convex-mixture reading of Equation B Six follows from the product assertion by convexity of the squared mean.",
+      "source_statement": "Appendix B, PDF page thirteen, explicitly asks whether two identical inputs to a balanced beam splitter always have non-sub-Poissonian statistics in the dark port."
+    },
+    "dependencies": "The frozen declaration imports Mathlib. Its physical identification uses the normalized Fock change of basis and the Born rule for the dark-port marginal, as described in the cited preprint.",
+    "domains": "Single-mode bosonic Fock vectors are square-summable complex sequences indexed by natural occupations. The probability weights are nonnegative real numbers and the moment sums are extended nonnegative reals.",
+    "nonvacuity": "The vacuum state and each normalized Fock basis state are valid one-component ensembles. In particular equal single-photon inputs yield equality with positive mean.",
+    "preparer": "site-publication-6f2ce31915408541521148711ad1a23946dc3767",
+    "reviewer": "site-review-SO8e-daOy_qdLD2tjbE5K78Ua9Or6aGzaLaS6PvI3Kw",
+    "source_sha256": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b",
+    "target_digest": "d515b85830c3d69c148ebcf76893431f9f1abb625f69e8d5c17cf02025f30b66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anaelle Hertz",
+      "Noah Lupu-Gladstein",
+      "Khabat Heshami",
+      "Aaron Z. Goldberg"
+    ],
+    "locator": "Appendix B, PDF page thirteen, the unnumbered conjecture immediately after Equation B Nine. The matching endpoint inequality is Equation B Six. The difference mode is identified on PDF page four, after Lemma Three.",
+    "path": "README.md",
+    "prior_credit": "Hertz, Lupu-Gladstein, Heshami, and Goldberg posed the identical-input endpoint assertion as a conjecture in the cited preprint.",
+    "revision": "6f2ce31915408541521148711ad1a23946dc3767",
+    "sha256": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b"
+  },
+  "source_digest": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b",
+  "sources": {
+    "README.md": {
+      "sha256": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (weight : ℕ → ℝ) (state : ℕ → ℕ → ℂ),\n    (∀ i, 0 ≤ weight i) →\n    HasSum weight 1 →\n    (∀ i, HasSum (fun n => ‖state i n‖ ^ 2) (1 : ℝ)) →\n    let beamCoefficient (light dark firstInput secondInput : ℕ) : ℝ :=\n      let normalization :=\n        Real.sqrt\n          (((Nat.factorial light : ℝ) * (Nat.factorial dark : ℝ)) /\n            ((Nat.factorial firstInput : ℝ) * (Nat.factorial secondInput : ℝ))) /\n          (Real.sqrt 2) ^ (light + dark)\n      normalization *\n        Finset.sum (Finset.range (dark + 1)) (fun j =>\n          (-1 : ℝ) ^ (dark - j) * (Nat.choose firstInput j : ℝ) *\n            (Nat.choose secondInput (dark - j) : ℝ))\n    let outputAmplitude (i j light dark : ℕ) : ℂ :=\n      Finset.sum (Finset.range (light + dark + 1)) (fun firstInput =>\n        let secondInput := light + dark - firstInput\n        Complex.ofReal (beamCoefficient light dark firstInput secondInput) *\n          state i firstInput * state j secondInput)\n    let probability (dark : ℕ) : ENNReal :=\n      tsum (fun copies : ℕ × ℕ =>\n        tsum (fun light : ℕ =>\n          ENNReal.ofReal\n            (weight copies.1 * weight copies.2 *\n              ‖outputAmplitude copies.1 copies.2 light dark‖ ^ 2)))\n    let mean : ENNReal := tsum (fun n : ℕ => (n : ENNReal) * probability n)\n    let factorialMoment : ENNReal :=\n      tsum (fun n : ℕ => (n : ENNReal) * ((n - 1 : ℕ) : ENNReal) * probability n)\n    mean ^ 2 ≤ factorialMoment\n",
+    "state": "preparing",
+    "target_digest": "d515b85830c3d69c148ebcf76893431f9f1abb625f69e8d5c17cf02025f30b66"
+  },
+  "target_id": "proposition"
+}

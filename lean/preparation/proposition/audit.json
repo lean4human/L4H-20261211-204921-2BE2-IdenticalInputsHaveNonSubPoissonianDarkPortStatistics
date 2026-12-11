@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank-one states and finite ensembles fit by padding with zero weights and arbitrary unit vectors at unused indices. The quantifier also includes density operators of infinite rank.",
+      "clause": "identical-independent-inputs",
+      "conclusion": "The dark-port bound is required for two independent copies of each admissible density operator. Every ensemble in the target specifies such an input.",
+      "definitions": "The Fock basis gives each unit vector its square-summable sequence of complex coefficients. The ensemble gives the positive trace-one operator by summing the weighted rank-one projections.",
+      "dependencies": "The encoding uses the spectral decomposition of positive trace-class operators for coverage and unit-vector Fock coordinates for normalization.",
+      "hypotheses": "The outer premises require each weight to be nonnegative, their series to sum to one, and every sequence to have unit squared norm. The probability formula uses the same weight and state functions twice with independent indices.",
+      "nonvacuity": "One can put all the weight on the vacuum vector and use the vacuum vector at the remaining indices as well. All three input premises then hold.",
+      "quantifiers": "The target ranges over every nonnegative normalized countable ensemble of one-mode unit vectors. Every one-mode density operator has such an ensemble by spectral decomposition on the separable Fock space.",
+      "scope_and_credit": "The four preprint authors specify two identical copies after Lemma Three and pose their photon-statistics assertion in the paragraph following Equation B Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choose factors vanish for unavailable occupations. The all-zero sector has coefficient one, and a global phase on the dark mode cancels after taking the squared norm.",
+      "clause": "balanced-difference-mode",
+      "conclusion": "The output amplitude has the bright occupation as its first mode index and the dark occupation as its second. The sign at each summand selects the difference mode identified in the manuscript.",
+      "definitions": "The first input creation operator splits into the sum of the bright and dark creation operators divided by the square root of two. The second has the reversed dark contribution. Expanding the normalized Fock monomials gives the two binomial factors and the factorial normalization.",
+      "dependencies": "The source uses the optical change of mode from Equation One and explicitly identifies the difference annihilation operator after Lemma Three. The Lean fragment gives the corresponding sectorwise Fock expansion.",
+      "hypotheses": "The beam splitter is balanced with coefficient magnitude one over the square root of two. The amplitude sum takes the second input occupation as the total occupation minus the first input occupation.",
+      "nonvacuity": "A photon in either input has probability one half for each output. One photon in each input produces the zero and two dark-photon outcomes with equal probabilities.",
+      "quantifiers": "The transformation acts in every total photon-number sector with nonnegative integer occupations in both input modes and both output modes.",
+      "scope_and_credit": "The beam-splitter convention and identification of the dark port are those stated by the same four authors on PDF pages two and four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices with zero input weight contribute zero. The countable sums of nonnegative terms define the marginal without requiring finite Fock support.",
+      "clause": "dark-port-marginal",
+      "conclusion": "Summing over the bright count gives the dark marginal of the output of the product density operator. The two remaining ensemble indices implement the input mixture.",
+      "definitions": "The squared norm of the output amplitude gives the conditional joint Fock probability. Each ordered pair has weight equal to the product of its two ensemble weights.",
+      "dependencies": "The Born rule for the joint Fock basis and summation over the bright mode give the probability in Equation Twenty-Three and the partial trace described after Equation B Nine.",
+      "hypotheses": "The source measures the dark count after the balanced splitter and leaves the bright count unspecified. Nonnegative weights make the real summands nonnegative before their conversion to extended nonnegative reals.",
+      "nonvacuity": "For two vacuum inputs the marginal puts all its mass on zero photons. For one photon in each input the dark marginal has half its mass at zero and half at two.",
+      "quantifiers": "For each nonnegative dark-port count, the formula sums over every bright-port count and every ordered pair of ensemble indices.",
+      "scope_and_credit": "The manuscript uses the light-port trace described by Hertz, Lupu-Gladstein, Heshami, and Goldberg in Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Count zero contributes zero to both moments and count one contributes zero to the factorial moment. Infinite values are covered by the order on extended nonnegative reals.",
+      "clause": "mean-and-factorial-moment",
+      "conclusion": "The expressions called mean and factorialMoment in Lean match the two sums in the manuscript and the traces of the number and factorial number operators in Equation B Six.",
+      "definitions": "The mean weights the dark marginal by its photon count. The second factorial moment weights it by the product of that count and its predecessor. The manuscript evaluates both nonnegative series in the extended nonnegative reals.",
+      "dependencies": "The dark number operator is diagonal in the dark-port Fock basis, so the number traces become series against the marginal photon probabilities.",
+      "hypotheses": "Photon counts start at zero and the target imposes no moment-finiteness assumption on a physical input state. The natural-number predecessor gives the correct zero contribution at count zero.",
+      "nonvacuity": "The two-vacuum input has both moments equal to zero. The input with a single photon in each mode has mean one and second factorial moment one.",
+      "quantifiers": "Both sums run over every natural photon count for the probability distribution obtained from each admissible input state.",
+      "scope_and_credit": "The first and second factorial moments are those of Equations B Six and B Eight. The extended-valued convention records the unrestricted state domain in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vacuum law satisfies equality with mean zero, where the quotient is undefined. The extended inequality remains defined when a moment is infinite.",
+      "clause": "endpoint-inequality-and-direction",
+      "conclusion": "The final Lean comparison places the squared mean on the left and the factorial moment on the right. This is the direction of non-sub-Poissonian statistics in Equation B Six and in the paragraph after Equation B Nine.",
+      "definitions": "For finite moments, the variance is the second factorial moment plus the mean minus the squared mean. With a positive finite mean, the second-order correlation is the second factorial moment divided by the squared mean.",
+      "dependencies": "The claim uses the balanced difference-mode marginal and its factorial moment. The relation between the appendix parameters sets the loss parameter to zero and the polynomial parameter to one.",
+      "hypotheses": "The order statement uses extended nonnegative moments. Moment finiteness pertains to the variance interpretation, and a positive mean is required for the quotient interpretation.",
+      "nonvacuity": "Equal single-photon Fock inputs yield mean one and factorial moment one. This gives an equality example with a well-defined second-order correlation.",
+      "quantifiers": "The inequality applies universally to the dark-port law produced by two independent copies of the same one-mode state as in the first clause.",
+      "scope_and_credit": "The four preprint authors separately state the zero-loss endpoint in Appendix B. Conjecture Seven and Conjecture Nineteen require inequalities throughout parameter intervals.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "706e999cbad9e794ad0cd6e5459c6d94cd8ed1140011260b50e5ae6602b8fbff",
+  "repository": "lean4human/L4H-20261211-204921-2BE2-IdenticalInputsHaveNonSubPoissonianDarkPortStatistics",
+  "reviewer_operation": "site-review-SO8e-daOy_qdLD2tjbE5K78Ua9Or6aGzaLaS6PvI3Kw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source separately poses the identical-copy dark-port assertion after Equation B Nine. Pages four and five identify the difference mode and its number operator, and Equation B Six gives the endpoint moment comparison. The target covers all normalized single-mode density operators, the two-copy product, the balanced difference-mode marginal and the full nonnegative moment inequality. With finite moments it gives the stated variance criterion, and with positive finite mean it gives the normalized correlation criterion. Equation B Five is the distinct zero-parameter endpoint involving only the first three counts. The interval assertions in Conjectures Seven and Nineteen have broader parameter quantifiers.",
+  "source_digest": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b",
+  "target_id": "proposition"
+}
