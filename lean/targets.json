@@ -24,6 +24,30 @@
           "value": "本题询问差模光子计数的二阶阶乘矩是否具有普适下界。输入可以是任意量子态的两个副本，因而包含混态，且可以用光子计数检验是否存在亚泊松统计。"
         }
       },
+      "review": {
+        "boundary_cases": "The comparison includes vacuum inputs and states without finite moments. The manuscript gives variance language for finite moments and uses the normalized correlation only for finite moments with positive mean.",
+        "correspondence": {
+          "conclusion": "The squared mean is bounded above by the second factorial moment. This is the unweighted endpoint direction in Equation B Six.",
+          "correspondence": "Normalized countable Fock ensembles give all trace-one positive trace-class states. The products of ensemble weights and the sum over the bright occupation give the probability law used in both moment sums.",
+          "definitions": "The difference mode after Lemma Three and the light-port partial trace in Appendix B identify the number distribution. The Fock coefficient formula implements this transformation.",
+          "hypotheses": "Both inputs are independent copies of an arbitrary single-mode density operator. The same normalized ensemble is used for both factors of the product.",
+          "reviewer": "site-review-SO8e-daOy_qdLD2tjbE5K78Ua9Or6aGzaLaS6PvI3Kw",
+          "scope": "The target is the zero-loss endpoint expressly proposed after Equation B Nine. The convex-mixture reading of Equation B Six follows from the product assertion by convexity of the squared mean.",
+          "source_statement": "Appendix B, PDF page thirteen, explicitly asks whether two identical inputs to a balanced beam splitter always have non-sub-Poissonian statistics in the dark port."
+        },
+        "dependencies": "The frozen declaration imports Mathlib. Its physical identification uses the normalized Fock change of basis and the Born rule for the dark-port marginal, as described in the cited preprint.",
+        "domains": "Single-mode bosonic Fock vectors are square-summable complex sequences indexed by natural occupations. The probability weights are nonnegative real numbers and the moment sums are extended nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "8c4ad7de9932db6b346b0a628f43bbc36d8f6ac9dc7a40632eb498c7dc0e3aaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "706e999cbad9e794ad0cd6e5459c6d94cd8ed1140011260b50e5ae6602b8fbff"
+        },
+        "nonvacuity": "The vacuum state and each normalized Fock basis state are valid one-component ensembles. In particular equal single-photon inputs yield equality with positive mean.",
+        "preparer": "site-publication-6f2ce31915408541521148711ad1a23946dc3767",
+        "reviewer": "site-review-SO8e-daOy_qdLD2tjbE5K78Ua9Or6aGzaLaS6PvI3Kw",
+        "source_sha256": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b",
+        "target_digest": "d515b85830c3d69c148ebcf76893431f9f1abb625f69e8d5c17cf02025f30b66"
+      },
       "source": {
         "authors": [
           "Anaelle Hertz",
@@ -37,7 +61,7 @@
         "revision": "6f2ce31915408541521148711ad1a23946dc3767",
         "sha256": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d515b85830c3d69c148ebcf76893431f9f1abb625f69e8d5c17cf02025f30b66"
     }
   }
