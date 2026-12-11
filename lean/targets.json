@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204921-2BE2-IdenticalInputsHaveNonSubPoissonianDarkPortStatistics",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can the photon-number statistics in the dark port ever be sub-Poissonian? In moment form, the conjecture is that every such input state \\(\\rho\\) satisfies\n\\[\n\\mu^2\\le F_2,\\qquad\n\\mu=\\sum_{n=0}^{\\infty}n p_n,\\qquad F_2=\\sum_{n=0}^{\\infty}n(n-1)p_n.\n\\]\nFor finite moments this is \\(\\operatorname{Var}(N_-)\\ge\\mu\\), and for finite moments with \\(\\mu>0\\) it is equivalent to \\(g^{(2)}=F_2/\\mu^2\\ge 1\\).",
+          "title": "Dark-port photon statistics for identical inputs at a balanced beam splitter",
+          "value": "This asks for a universal lower bound on the second factorial moment of the difference-mode photon count for two copies of an arbitrary quantum state. It includes mixed inputs and gives a test for sub-Poissonian statistics using photon counts."
+        },
+        "zh": {
+          "statement": "暗端口的光子数统计是否可能呈现亚泊松性？用矩表述，原猜想是每个满足假设的输入态 \\(\\rho\\) 都满足\n\\[\n\\mu^2\\le F_2,\\qquad\n\\mu=\\sum_{n=0}^{\\infty}n p_n,\\qquad F_2=\\sum_{n=0}^{\\infty}n(n-1)p_n.\n\\]\n当这些矩有限时，这等价于 \\(\\operatorname{Var}(N_-)\\ge\\mu\\)。若这些矩有限且 \\(\\mu>0\\)，也等价于 \\(g^{(2)}=F_2/\\mu^2\\ge 1\\)。",
+          "title": "相同输入经平衡分束器后的暗端口光子数统计",
+          "value": "本题询问差模光子计数的二阶阶乘矩是否具有普适下界。输入可以是任意量子态的两个副本，因而包含混态，且可以用光子计数检验是否存在亚泊松统计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anaelle Hertz",
+          "Noah Lupu-Gladstein",
+          "Khabat Heshami",
+          "Aaron Z. Goldberg"
+        ],
+        "locator": "Appendix B, PDF page thirteen, the unnumbered conjecture immediately after Equation B Nine. The matching endpoint inequality is Equation B Six. The difference mode is identified on PDF page four, after Lemma Three.",
+        "path": "README.md",
+        "prior_credit": "Hertz, Lupu-Gladstein, Heshami, and Goldberg posed the identical-input endpoint assertion as a conjecture in the cited preprint.",
+        "revision": "6f2ce31915408541521148711ad1a23946dc3767",
+        "sha256": "8d838b84ef71856110c5d1641022ccb53b6b6f0ab9c9792b487eaa4a1d70137b"
+      },
+      "state": "preparing",
+      "target_digest": "d515b85830c3d69c148ebcf76893431f9f1abb625f69e8d5c17cf02025f30b66"
+    }
+  }
 }
